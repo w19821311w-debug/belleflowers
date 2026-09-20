@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Belle Flowers — цветы и букеты с доставкой в Костанае</title>
+<meta name="description" content="Belle Flowers — цветочный магазин в Костанае. Букеты, композиции и доставка цветов.">
+
+<meta property="og:title" content="Belle Flowers — цветы и букеты в Костанае">
+<meta property="og:description" content="Свежие букеты и авторские композиции для важных моментов. Доставка по Костанаю.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner container">
+    <a href="#top" class="logo" aria-label="Belle Flowers — на главную">
+      <span>BELLE</span>
+      <span>FLOWERS</span>
+    </a>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="#catalog">Каталог</a>
+      <a href="#categories">Букеты</a>
+      <a href="#about">О магазине</a>
+      <a href="#delivery">Доставка</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="lang-switch">
+        <button class="lang-btn active" data-lang="ru">RU</button>
+        <button class="lang-btn" data-lang="kz">KZ</button>
+      </div>
+      <button class="icon-btn" id="searchToggle" aria-label="Поиск"><i class="fa-solid fa-magnifying-glass"></i></button>
+      <button class="icon-btn cart-btn" id="cartToggle" aria-label="Корзина">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="btn btn-primary btn-order-header" id="headerOrderBtn">Заказать</button>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="search-bar" id="searchBar">
+    <div class="container search-bar-inner">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="searchInput" placeholder="Поиск букета…">
+      <button id="searchClose" aria-label="Закрыть поиск"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile nav drawer -->
+<div class="mobile-nav" id="mobileNav">
+  <div class="lang-switch lang-switch-mobile">
+    <button class="lang-btn active" data-lang="ru">RU</button>
+    <button class="lang-btn" data-lang="kz">KZ</button>
+  </div>
+  <nav>
+    <a href="#catalog">Каталог</a>
+    <a href="#categories">Букеты</a>
+    <a href="#about">О магазине</a>
+    <a href="#delivery">Доставка</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+  <a class="btn btn-primary" href="#" id="mobileOrderBtn">Заказать букет</a>
+</div>
+<div class="overlay" id="overlay"></div>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text fade-up">
+        <p class="eyebrow hero-eyebrow">BELLE FLOWERS · KOSTANAY</p>
+        <h1 class="hero-title">Цветы, которые<br><em>говорят</em> за вас</h1>
+        <p class="hero-sub">Свежие букеты и авторские композиции для важных моментов.</p>
+        <div class="hero-actions">
+          <a href="#catalog" class="btn btn-outline">Смотреть букеты</a>
+          <a href="#" class="btn btn-primary" data-open-order>Заказать букет</a>
+        </div>
+      </div>
+      <div class="hero-media fade-up" style="animation-delay:.15s">
+        <img src="https://images.unsplash.com/photo-1487070183336-b863922373d4?auto=format&fit=crop&w=1200&q=80" alt="Букет Belle Flowers">
+        <p class="hero-vertical-label">FLOWERS<br>FOR YOUR<br>MOMENTS</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CATEGORIES ============ -->
+  <section class="section categories" id="categories">
+    <div class="container">
+      <h2 class="section-title fade-up">Выберите настроение</h2>
+      <div class="categories-scroll" id="categoriesScroll"></div>
+    </div>
+  </section>
+
+  <!-- ============ CATALOG ============ -->
+  <section class="section catalog" id="catalog">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title fade-up">Букеты Belle Flowers</h2>
+        <p class="section-sub fade-up">Выберите готовый букет или создайте свой.</p>
+      </div>
+
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-filter="all">Все</button>
+        <button class="filter-btn" data-filter="roses">Розы</button>
+        <button class="filter-btn" data-filter="mono">Монобукеты</button>
+        <button class="filter-btn" data-filter="author">Авторские</button>
+        <button class="filter-btn" data-filter="composition">Композиции</button>
+        <button class="filter-btn" data-filter="gifts">Подарки</button>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+
+      <p class="catalog-note">* Товары и цены являются демонстрационными данными.</p>
+    </div>
+  </section>
+
+  <!-- ============ WHY US ============ -->
+  <section class="section why" id="about">
+    <div class="container">
+      <h2 class="section-title fade-up">Почему Belle Flowers</h2>
+      <div class="why-grid">
+        <div class="why-item fade-up">
+          <span class="why-num">01</span>
+          <p>Свежие цветы</p>
+        </div>
+        <div class="why-item fade-up">
+          <span class="why-num">02</span>
+          <p>Авторская флористика</p>
+        </div>
+        <div class="why-item fade-up">
+          <span class="why-num">03</span>
+          <p>Доставка по Костанаю</p>
+        </div>
+        <div class="why-item fade-up">
+          <span class="why-num">04</span>
+          <p>Букеты под ваш повод</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PARALLAX QUOTE BLOCK ============ -->
+  <section class="parallax-block">
+    <div class="parallax-bg" id="parallaxBg" style="background-image:url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1600&q=80')"></div>
+    <div class="parallax-overlay"></div>
+    <div class="container parallax-content fade-up">
+      <p class="parallax-quote">Иногда достаточно<br>одного букета,<br><em>чтобы сказать всё.</em></p>
+      <a href="#catalog" class="btn btn-light">Выбрать букет</a>
+    </div>
+  </section>
+
+  <!-- ============ DELIVERY ============ -->
+  <section class="section delivery" id="delivery">
+    <div class="container">
+      <h2 class="section-title fade-up">Доставим ваши эмоции</h2>
+      <div class="delivery-grid">
+        <div class="delivery-step fade-up">
+          <span class="why-num">01</span>
+          <p>Вы выбираете букет</p>
+        </div>
+        <div class="delivery-step fade-up">
+          <span class="why-num">02</span>
+          <p>Мы собираем заказ</p>
+        </div>
+        <div class="delivery-step fade-up">
+          <span class="why-num">03</span>
+          <p>Курьер доставляет его получателю</p>
+        </div>
+      </div>
+      <p class="delivery-note fade-up">Доставка цветов по Костанаю.</p>
+      <a href="#" class="btn btn-outline fade-up" id="deliveryClarifyBtn">Уточнить доставку</a>
+    </div>
+  </section>
+
+  <!-- ============ INSTAGRAM ============ -->
+  <section class="section instagram">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title fade-up">Мы в Instagram</h2>
+        <p class="section-sub fade-up">@belle_flowers_kostanay</p>
+      </div>
+      <div class="instagram-grid" id="instagramGrid"></div>
+      <div class="instagram-cta fade-up">
+        <a href="https://www.instagram.com/belle_flowers_kostanay/?hl=ru" target="_blank" rel="noopener" class="btn btn-outline">Перейти в Instagram</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CUSTOM BOUQUET CTA ============ -->
+  <section class="section custom-cta">
+    <div class="container custom-cta-inner fade-up">
+      <div>
+        <h2 class="section-title">Не нашли свой букет?</h2>
+        <p class="custom-cta-text">Расскажите нам, что вы хотите подарить — флористы помогут подобрать композицию под ваш повод, настроение и бюджет.</p>
+      </div>
+      <button class="btn btn-primary" id="customBouquetBtn"><i class="fa-solid fa-plus"></i> Создать свой букет</button>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section faq">
+    <div class="container">
+      <h2 class="section-title fade-up">Частые вопросы</h2>
+      <div class="faq-list" id="faqList"></div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACTS ============ -->
+  <section class="section contacts" id="contacts">
+    <div class="container contacts-inner fade-up">
+      <p class="contacts-logo">BELLE FLOWERS</p>
+      <p class="contacts-line">Костанай, проспект Аль-Фараби, 32</p>
+      <p class="contacts-line contacts-phone">+7 (707) 821-99-99</p>
+      <div class="contacts-actions">
+        <a href="tel:+77078219999" class="btn btn-primary">Позвонить</a>
+        <a href="https://www.instagram.com/belle_flowers_kostanay/?hl=ru" target="_blank" rel="noopener" class="btn btn-outline">Написать в Instagram</a>
+        <a href="https://yandex.kz/maps/?text=Костанай, проспект Аль-Фараби, 32" target="_blank" rel="noopener" class="btn btn-outline">Открыть на карте</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-col">
+      <p class="footer-logo">BELLE FLOWERS</p>
+      <p class="footer-tag">Цветы для ваших моментов</p>
+    </div>
+    <nav class="footer-links">
+      <a href="#catalog">Каталог</a>
+      <a href="#about">О магазине</a>
+      <a href="#delivery">Доставка</a>
+      <a href="#contacts">Контакты</a>
+      <a href="https://www.instagram.com/belle_flowers_kostanay/?hl=ru" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+    <div class="footer-col footer-contact">
+      <p>+7 (707) 821-99-99</p>
+      <p>@belle_flowers_kostanay</p>
+    </div>
+  </div>
+  <p class="footer-copy">© 2026 Belle Flowers</p>
+</footer>
+
+<!-- ============ QUICK VIEW MODAL ============ -->
+<div class="modal-overlay" id="quickViewOverlay">
+  <div class="modal quick-view-modal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="quickViewClose" aria-label="Закрыть"><i class="fa-solid fa-xmark"></i></button>
+    <div class="quick-view-body">
+      <div class="quick-view-media">
+        <img id="qvImage" src="" alt="">
+      </div>
+      <div class="quick-view-info">
+        <p class="qv-category" id="qvCategory"></p>
+        <h3 id="qvName"></h3>
+        <div class="qv-description">
+          <p class="qv-desc" id="qvDesc"></p>
+        </div>
+        <p class="qv-price" id="qvPrice"></p>
+        
+        <div class="extras-block">
+          <p class="extras-title">Дополнительно к заказу</p>
+          <div class="extras-list">
+            <label class="extra-option">
+              <input type="checkbox" id="extraLongevity" data-price="0">
+              <i class="fa-solid fa-droplet"></i>
+              <span>Добавить средство для увеличения стойкости цветка бесплатно</span>
+              <span class="extra-price">Бесплатно</span>
+            </label>
+            <label class="extra-option">
+              <input type="checkbox" id="extraAquabox" data-price="1500">
+              <i class="fa-solid fa-box"></i>
+              <span>Добавить аквабокс</span>
+              <span class="extra-price">+1 500 ₸</span>
+            </label>
+            <label class="extra-option">
+              <input type="checkbox" id="extraCard" data-price="0">
+              <i class="fa-solid fa-envelope"></i>
+              <span>Добавить фирменную открытку бесплатно</span>
+              <span class="extra-price">Бесплатно</span>
+            </label>
+          </div>
+        </div>
+        
+        <div class="qty-control">
+          <button id="qvMinus" aria-label="Меньше"><i class="fa-solid fa-minus"></i></button>
+          <span id="qvQty">1</span>
+          <button id="qvPlus" aria-label="Больше"><i class="fa-solid fa-plus"></i></button>
+        </div>
+        <button class="btn btn-primary btn-full" id="qvAddToCart">Добавить в корзину</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CART DRAWER ============ -->
+<div class="drawer-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="drawer-header">
+    <h3>Корзина</h3>
+    <button id="clearCartBtn" class="clear-cart-btn" aria-label="Очистить корзину" title="Очистить корзину"><i class="fa-regular fa-trash-can"></i></button>
+    <button id="cartClose" aria-label="Закрыть корзину"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span>Итого</span>
+      <span id="cartTotal">0 ₸</span>
+    </div>
+    <button class="btn btn-primary btn-full" id="checkoutBtn">Оформить заказ</button>
+  </div>
+</aside>
+
+<!-- ============ CHECKOUT MODAL ============ -->
+<div class="modal-overlay" id="checkoutOverlay">
+  <div class="modal checkout-modal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="checkoutClose" aria-label="Закрыть"><i class="fa-solid fa-xmark"></i></button>
+    <h3>Оформление заказа</h3>
+    <form id="checkoutForm">
+      <label>Имя
+        <input type="text" name="name" required>
+      </label>
+      <label>Телефон
+        <input type="tel" name="phone" required placeholder="+7 (___) ___-__-__">
+      </label>
+      <label>Адрес доставки
+        <input type="text" name="address" required>
+      </label>
+      <label>Дата доставки
+        <input type="date" name="date">
+      </label>
+      <label>Комментарий
+        <textarea name="comment" rows="2"></textarea>
+      </label>
+      <label>Текст открытки
+        <textarea name="card" rows="2"></textarea>
+      </label>
+      <label class="checkbox-row">
+        <input type="checkbox" name="secret">
+        <span>Получатель не знает о заказе</span>
+      </label>
+      <button type="submit" class="btn btn-primary btn-full">Отправить заказ</button>
+    </form>
+  </div>
+</div>
+
+<!-- ============ ORDER (GENERAL) MODAL ============ -->
+<div class="modal-overlay" id="orderOverlay">
+  <div class="modal checkout-modal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="orderClose" aria-label="Закрыть"><i class="fa-solid fa-xmark"></i></button>
+    <h3>Заказать букет</h3>
+    <form id="orderForm">
+      <label>Имя
+        <input type="text" name="name" required>
+      </label>
+      <label>Телефон
+        <input type="tel" name="phone" required placeholder="+7 (___) ___-__-__">
+      </label>
+      <label>Пожелания
+        <textarea name="comment" rows="3" placeholder="Повод, бюджет, цветовая гамма…"></textarea>
+      </label>
+      <button type="submit" class="btn btn-primary btn-full">Отправить заявку</button>
+    </form>
+  </div>
+</div>
+
+<!-- ============ CUSTOM BOUQUET MODAL ============ -->
+<div class="modal-overlay" id="customOverlay">
+  <div class="modal checkout-modal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="customClose" aria-label="Закрыть"><i class="fa-solid fa-xmark"></i></button>
+    <h3>Создать свой букет</h3>
+    <form id="customForm">
+      <label>Повод
+        <input type="text" name="occasion" placeholder="День рождения, свадьба…">
+      </label>
+      <label>Цветовая гамма
+        <input type="text" name="palette" placeholder="Пастельные, яркие, белые…">
+      </label>
+      <label>Бюджет
+        <input type="text" name="budget" placeholder="Например, 15 000 – 20 000 ₸">
+      </label>
+      <label>Пожелания
+        <textarea name="comment" rows="3"></textarea>
+      </label>
+      <label>Телефон
+        <input type="tel" name="phone" required placeholder="+7 (___) ___-__-__">
+      </label>
+      <button type="submit" class="btn btn-primary btn-full">Отправить</button>
+    </form>
+  </div>
+</div>
+
+<!-- ============ TOAST NOTIFICATION ============ -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
