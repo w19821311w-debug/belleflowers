@@ -5,21 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Belle Flowers — цветы и букеты с доставкой в Костанае</title>
 <meta name="description" content="Belle Flowers — цветочный магазин в Костанае. Букеты, композиции и доставка цветов.">
-
-<meta property="og:title" content="Belle Flowers — цветы и букеты в Костанае">
-<meta property="og:description" content="Свежие букеты и авторские композиции для важных моментов. Доставка по Костанаю.">
-<meta property="og:type" content="website">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous">
-
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- ============ HEADER ============ -->
 <header class="site-header" id="siteHeader">
   <div class="header-inner container">
     <a href="#top" class="logo" aria-label="Belle Flowers — на главную">
@@ -61,7 +54,6 @@
   </div>
 </header>
 
-<!-- Mobile nav drawer -->
 <div class="mobile-nav" id="mobileNav">
   <div class="lang-switch lang-switch-mobile">
     <button class="lang-btn active" data-lang="ru">RU</button>
@@ -80,7 +72,6 @@
 
 <main id="top">
 
-  <!-- ============ HERO ============ -->
   <section class="hero">
     <div class="container hero-inner">
       <div class="hero-text fade-up">
@@ -92,14 +83,13 @@
           <a href="#" class="btn btn-primary" data-open-order>Заказать букет</a>
         </div>
       </div>
-      <div class="hero-media fade-up" style="animation-delay:.15s">
+      <div class="hero-media fade-up">
         <img src="https://images.unsplash.com/photo-1487070183336-b863922373d4?auto=format&fit=crop&w=1200&q=80" alt="Букет Belle Flowers">
         <p class="hero-vertical-label">FLOWERS<br>FOR YOUR<br>MOMENTS</p>
       </div>
     </div>
   </section>
 
-  <!-- ============ CATEGORIES ============ -->
   <section class="section categories" id="categories">
     <div class="container">
       <h2 class="section-title fade-up">Выберите настроение</h2>
@@ -107,7 +97,6 @@
     </div>
   </section>
 
-  <!-- ============ CATALOG ============ -->
   <section class="section catalog" id="catalog">
     <div class="container">
       <div class="section-head">
@@ -130,7 +119,6 @@
     </div>
   </section>
 
-  <!-- ============ WHY US ============ -->
   <section class="section why" id="about">
     <div class="container">
       <h2 class="section-title fade-up">Почему Belle Flowers</h2>
@@ -155,7 +143,6 @@
     </div>
   </section>
 
-  <!-- ============ PARALLAX QUOTE BLOCK ============ -->
   <section class="parallax-block">
     <div class="parallax-bg" id="parallaxBg" style="background-image:url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1600&q=80')"></div>
     <div class="parallax-overlay"></div>
@@ -165,7 +152,6 @@
     </div>
   </section>
 
-  <!-- ============ DELIVERY ============ -->
   <section class="section delivery" id="delivery">
     <div class="container">
       <h2 class="section-title fade-up">Доставим ваши эмоции</h2>
@@ -188,7 +174,6 @@
     </div>
   </section>
 
-  <!-- ============ INSTAGRAM ============ -->
   <section class="section instagram">
     <div class="container">
       <div class="section-head">
@@ -202,7 +187,6 @@
     </div>
   </section>
 
-  <!-- ============ CUSTOM BOUQUET CTA ============ -->
   <section class="section custom-cta">
     <div class="container custom-cta-inner fade-up">
       <div>
@@ -213,7 +197,6 @@
     </div>
   </section>
 
-  <!-- ============ FAQ ============ -->
   <section class="section faq">
     <div class="container">
       <h2 class="section-title fade-up">Частые вопросы</h2>
@@ -221,7 +204,6 @@
     </div>
   </section>
 
-  <!-- ============ CONTACTS ============ -->
   <section class="section contacts" id="contacts">
     <div class="container contacts-inner fade-up">
       <p class="contacts-logo">BELLE FLOWERS</p>
@@ -237,7 +219,6 @@
 
 </main>
 
-<!-- ============ FOOTER ============ -->
 <footer class="site-footer">
   <div class="container footer-inner">
     <div class="footer-col">
@@ -259,7 +240,6 @@
   <p class="footer-copy">© 2026 Belle Flowers</p>
 </footer>
 
-<!-- ============ QUICK VIEW MODAL ============ -->
 <div class="modal-overlay" id="quickViewOverlay">
   <div class="modal quick-view-modal" role="dialog" aria-modal="true">
     <button class="modal-close" id="quickViewClose" aria-label="Закрыть"><i class="fa-solid fa-xmark"></i></button>
@@ -274,7 +254,7 @@
           <p class="qv-desc" id="qvDesc"></p>
         </div>
         <p class="qv-price" id="qvPrice"></p>
-        
+
         <div class="extras-block">
           <p class="extras-title">Дополнительно к заказу</p>
           <div class="extras-list">
@@ -298,7 +278,7 @@
             </label>
           </div>
         </div>
-        
+
         <div class="qty-control">
           <button id="qvMinus" aria-label="Меньше"><i class="fa-solid fa-minus"></i></button>
           <span id="qvQty">1</span>
@@ -310,12 +290,10 @@
   </div>
 </div>
 
-<!-- ============ CART DRAWER ============ -->
 <div class="drawer-overlay" id="cartOverlay"></div>
 <aside class="cart-drawer" id="cartDrawer">
   <div class="drawer-header">
     <h3>Корзина</h3>
-    <button id="clearCartBtn" class="clear-cart-btn" aria-label="Очистить корзину" title="Очистить корзину"><i class="fa-regular fa-trash-can"></i></button>
     <button id="cartClose" aria-label="Закрыть корзину"><i class="fa-solid fa-xmark"></i></button>
   </div>
   <div class="cart-items" id="cartItems"></div>
@@ -328,7 +306,6 @@
   </div>
 </aside>
 
-<!-- ============ CHECKOUT MODAL ============ -->
 <div class="modal-overlay" id="checkoutOverlay">
   <div class="modal checkout-modal" role="dialog" aria-modal="true">
     <button class="modal-close" id="checkoutClose" aria-label="Закрыть"><i class="fa-solid fa-xmark"></i></button>
@@ -361,7 +338,6 @@
   </div>
 </div>
 
-<!-- ============ ORDER (GENERAL) MODAL ============ -->
 <div class="modal-overlay" id="orderOverlay">
   <div class="modal checkout-modal" role="dialog" aria-modal="true">
     <button class="modal-close" id="orderClose" aria-label="Закрыть"><i class="fa-solid fa-xmark"></i></button>
@@ -381,7 +357,6 @@
   </div>
 </div>
 
-<!-- ============ CUSTOM BOUQUET MODAL ============ -->
 <div class="modal-overlay" id="customOverlay">
   <div class="modal checkout-modal" role="dialog" aria-modal="true">
     <button class="modal-close" id="customClose" aria-label="Закрыть"><i class="fa-solid fa-xmark"></i></button>
@@ -407,7 +382,6 @@
   </div>
 </div>
 
-<!-- ============ TOAST NOTIFICATION ============ -->
 <div class="toast" id="toast"></div>
 
 <script src="script.js"></script>
