@@ -1246,7 +1246,6 @@ em {
     border-radius: var(--radius-sm);
     background: var(--white);
   }
-  .category-card[data-category="gifts"] { display: none; }
   .category-card::before { content: none; }
   .category-card:hover, .category-card:hover img { transform: none; }
   .category-card img { height: clamp(74px, 24vw, 124px); }
