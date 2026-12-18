@@ -1234,16 +1234,20 @@ em {
   .hero-actions .btn { flex: 1 0 150px; padding: 13px 14px; }
   .hero-vertical-label { display: none; }
   .categories-scroll {
-    display: flex;
-    overflow-x: auto;
-    grid-template-columns: none;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: 18px;
-    gap: 14px;
-    margin: 24px -18px 0;
-    padding: 0 18px 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 24px;
   }
-  .category-card { min-width: 64vw; scroll-snap-align: start; flex-shrink: 0; }
+  .category-card { aspect-ratio: 1; }
+  .category-card img { position: absolute; inset: 0; }
+  .category-card::before { z-index: 1; }
+  .category-card-label {
+    z-index: 2;
+    inset: auto 10px 10px;
+    font-size: 18px;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
   .filters { gap: 8px; margin-bottom: 28px; }
   .filter-btn { min-height: 44px; padding: 8px 16px; font-size: 13px; }
   .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
