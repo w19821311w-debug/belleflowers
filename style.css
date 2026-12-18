@@ -1238,16 +1238,29 @@ em {
     gap: 12px;
     margin-top: 24px;
   }
-  .category-card { aspect-ratio: 1; }
-  .category-card img { position: absolute; inset: 0; }
-  .category-card::before { z-index: 1; }
-  .category-card-label {
-    z-index: 2;
-    inset: auto 10px 10px;
-    font-size: 18px;
-    line-height: 1.15;
-    overflow-wrap: anywhere;
+  .category-card {
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--white);
   }
+  .category-card[data-category="gifts"] { display: none; }
+  .category-card::before { content: none; }
+  .category-card:hover, .category-card:hover img { transform: none; }
+  .category-card img { height: clamp(74px, 24vw, 124px); }
+  .category-card-label {
+    position: static;
+    flex: 1;
+    justify-content: center;
+    padding: 8px;
+    min-height: 44px;
+    color: var(--text);
+    font: 600 13px/1.3 var(--font-body);
+    text-align: center;
+  }
+  .category-card-label i { display: none; }
   .filters { gap: 8px; margin-bottom: 28px; }
   .filter-btn { min-height: 44px; padding: 8px 16px; font-size: 13px; }
   .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
