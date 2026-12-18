@@ -39,7 +39,7 @@
         <span class="cart-count" id="cartCount">0</span>
       </button>
       <button class="btn btn-primary btn-order-header" id="headerOrderBtn">Заказать</button>
-      <button class="hamburger" id="hamburgerBtn" aria-label="Меню">
+      <button class="hamburger" id="hamburgerBtn" aria-label="Меню" aria-controls="mobileNav" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -55,6 +55,7 @@
 </header>
 
 <div class="mobile-nav" id="mobileNav">
+  <button class="modal-close" id="mobileNavClose" aria-label="Закрыть меню">×</button>
   <div class="lang-switch lang-switch-mobile">
     <button class="lang-btn active" data-lang="ru">RU</button>
     <button class="lang-btn" data-lang="kz">KZ</button>
@@ -245,7 +246,7 @@
     <button class="modal-close" id="quickViewClose" aria-label="Закрыть"><i class="fa-solid fa-xmark"></i></button>
     <div class="quick-view-body">
       <div class="quick-view-media">
-        <img id="qvImage" src="" alt="">
+        <img id="qvImage" alt="">
       </div>
       <div class="quick-view-info">
         <p class="qv-category" id="qvCategory"></p>

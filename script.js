@@ -155,7 +155,7 @@ const PRODUCTS = [
     shortDesc: { ru: 'Чистый букет белых роз', kz: 'Таза ақ розалардың гүлшоғы' },
     desc: { ru: 'Чистый букет белых роз премиального качества. 15 белых роз в элегантной упаковке. Символ чистоты и невинности. Идеален для свадеб и важных событий.', kz: 'Премиум сапалы таза ақ розалардың гүлшоғы. Элегантті орауда 15 ақ роза. Тазалықтың символы. Үйлену тойлары мен маңызды оқиғаларға идеалық.' },
     price: 18900,
-    image: 'https://i.letu.ru/common/img/pim/2025/03/AUX_7278f47d-bca6-483e-8e7e-695bc77d311e.jpg'
+    image: 'images/pure-white.webp'
   },
   {
     id: 'p15',
@@ -722,13 +722,14 @@ function updateCartUI() {
     itemsWrap.innerHTML = `<p class="cart-empty">${TRANSLATIONS[currentLang].cart.empty}</p>`;
   } else {
     itemsWrap.innerHTML = cart.map((item, index) => {
+      const image = PRODUCTS.find(product => product.id === item.id)?.image || item.image;
       const extrasHtml = item.extras && item.extras.length > 0
         ? `<div class="cart-item-extras">${item.extras.map(e => e.name).join(', ')}</div>`
         : '';
 
       return `
         <div class="cart-item" data-index="${index}">
-          <img src="${item.image}" alt="${item.name}">
+          <img src="${image}" alt="${item.name}">
           <div class="cart-item-info">
             <p class="cart-item-name">${item.name}</p>
             <p class="cart-item-price">${formatPrice(item.totalPrice || item.price)}</p>
@@ -982,9 +983,11 @@ function initMobileMenu() {
       mobileNav.classList.add('open');
       overlay.classList.add('open');
       hamburger.classList.add('active');
+      hamburger.setAttribute('aria-expanded', 'true');
     }
   });
 
+  document.getElementById('mobileNavClose').addEventListener('click', closeMobileMenu);
   overlay.addEventListener('click', closeMobileMenu);
   mobileNav.querySelectorAll('nav a').forEach(link => link.addEventListener('click', closeMobileMenu));
 }
@@ -992,7 +995,9 @@ function initMobileMenu() {
 function closeMobileMenu() {
   document.getElementById('mobileNav').classList.remove('open');
   document.getElementById('overlay').classList.remove('open');
-  document.getElementById('hamburgerBtn').classList.remove('active');
+  const hamburger = document.getElementById('hamburgerBtn');
+  hamburger.classList.remove('active');
+  hamburger.setAttribute('aria-expanded', 'false');
 }
 
 function initSearch() {
