@@ -1248,7 +1248,13 @@ em {
   }
   .category-card::before { content: none; }
   .category-card:hover, .category-card:hover img { transform: none; }
-  .category-card img { height: clamp(74px, 24vw, 124px); }
+  .category-card img {
+    flex-shrink: 0;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+    background: var(--bg);
+  }
   .category-card-label {
     position: static;
     flex: 1;
