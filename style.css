@@ -1255,6 +1255,9 @@ em {
     object-fit: contain;
     background: var(--bg);
   }
+  .category-card[data-category="roses"] img,
+  .category-card[data-category="gifts"] img { object-fit: cover; }
+  .category-card[data-category="roses"] img { object-position: center top; }
   .category-card-label {
     position: static;
     flex: 1;
